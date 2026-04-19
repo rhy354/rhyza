@@ -1,0 +1,366 @@
+        <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Smart Sight - Register</title>
+      <style>
+        body {
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          margin: 0;
+          padding: 20px;
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .container {
+          max-width: 700px;
+          width: 100%;
+          background: white;
+          padding: 30px;
+          border-radius: 15px;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h2 {
+          text-align: center;
+          color: #333;
+          margin-bottom: 20px;
+        }
+        .role-select {
+          margin-bottom: 20px;
+        }
+        .role-select select {
+          width: 100%;
+          padding: 12px;
+          border: 1px solid #ddd;
+          border-radius: 8px;
+          font-size: 16px;
+        }
+        .form-section {
+          display: none;
+          margin-top: 20px;
+        }
+        .form-section h3 {
+          color: #555;
+          border-bottom: 2px solid #667eea;
+          padding-bottom: 5px;
+        }
+        .form-group {
+          margin-bottom: 15px;
+        }
+        .form-group label {
+          display: block;
+          margin-bottom: 5px;
+          color: #333;
+          font-weight: 500;
+        }
+        .form-group input,
+        .form-group select {
+          width: 100%;
+          padding: 12px;
+          border: 1px solid #ddd;
+          border-radius: 8px;
+          font-size: 16px;
+          box-sizing: border-box;
+        }
+        .form-group input[type="file"] {
+          padding: 8px;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+          border-color: #667eea;
+          outline: none;
+        }
+        .btn {
+          width: 100%;
+          padding: 15px;
+          background: #667eea;
+          color: white;
+          border: none;
+          border-radius: 8px;
+          font-size: 18px;
+          cursor: pointer;
+          transition: background 0.3s;
+        }
+        .btn:hover {
+          background: #5a6fd8;
+        }
+        .btn:disabled {
+          background: #ccc;
+          cursor: not-allowed;
+        }
+        .error {
+          color: red;
+          font-size: 14px;
+          margin-top: 5px;
+        }
+        .success {
+          color: green;
+          text-align: center;
+          margin-top: 10px;
+        }
+        .loading {
+          display: none;
+          text-align: center;
+          margin-top: 10px;
+        }
+      </style>
+    </head>
+    <body>
+    
+    <div class="container">
+      <h2>Smart Sight Registration</h2>
+    
+      <div class="role-select">
+        <select id="role" onchange="showForm()">
+          <option value="">Select Your Role</option>
+          <option value="user">User (Visually Impaired)</option>
+          <option value="manager">Manager</option>
+        </select>
+      </div>
+    
+      <!-- USER FORM -->
+      <div id="userForm" class="form-section">
+        <h3>Visually Impaired User Details</h3>
+        <div class="form-group">
+          <label for="viName">Full Name *</label>
+          <input type="text" id="viName" required>
+        </div>
+        <div class="form-group">
+          <label for="deviceId">Device ID *</label>
+          <input type="text" id="deviceId" required>
+        </div>
+        <div class="form-group">
+          <label for="viAddress">Address *</label>
+          <input type="text" id="viAddress" required>
+        </div>
+    
+        <h3>Guardian Details</h3>
+        <div class="form-group">
+          <label for="gName">Full Name *</label>
+          <input type="text" id="gName" required>
+        </div>
+        <div class="form-group">
+          <label for="gEmail">Email *</label>
+          <input type="email" id="gEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="gPassword">Password *</label>
+          <input type="password" id="gPassword" required minlength="6">
+        </div>
+        <div class="form-group">
+          <label for="gConfirmPassword">Confirm Password *</label>
+          <input type="password" id="gConfirmPassword" required>
+        </div>
+        <div class="form-group">
+          <label for="gNumber">Phone Number *</label>
+          <input type="tel" id="gNumber" required>
+        </div>
+        <div class="form-group">
+          <label for="gAddress">Address *</label>
+          <input type="text" id="gAddress" required>
+        </div>
+        <div class="form-group">
+          <label for="gAge">Age *</label>
+          <input type="number" id="gAge" required min="18">
+        </div>
+        <div class="form-group">
+          <label for="gPhoto">Upload Photo *</label>
+          <input type="file" id="gPhoto" accept="image/*" required>
+        </div>
+      </div>
+    
+      <!-- MANAGER FORM -->
+      <div id="managerForm" class="form-section">
+        <h3>Manager Details</h3>
+        <div class="form-group">
+          <label for="mName">Full Name *</label>
+          <input type="text" id="mName" required>
+        </div>
+        <div class="form-group">
+          <label for="mEmail">Email *</label>
+          <input type="email" id="mEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="mPassword">Password *</label>
+          <input type="password" id="mPassword" required minlength="6">
+        </div>
+        <div class="form-group">
+          <label for="mConfirmPassword">Confirm Password *</label>
+          <input type="password" id="mConfirmPassword" required>
+        </div>
+        <div class="form-group">
+          <label for="jobPosition">Job Position *</label>
+          <select id="jobPosition" required>
+            <option value="">Select Job Position</option>
+            <option>Community Affairs Office/Assistant</option>
+            <option>Information Officer</option>
+            <option>Administrative/Technical Staff</option>
+            <option>Resource Person/Speaker</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mPhoto">Upload Photo *</label>
+          <input type="file" id="mPhoto" accept="image/*" required>
+        </div>
+      </div>
+    
+      <button class="btn" id="registerBtn" onclick="registerUserSystem()">Register</button>
+      <div class="loading" id="loading">Processing...</div>
+      <div class="success" id="successMsg"></div>
+    </div>
+    
+    <script>
+    function showForm() {
+      const role = document.getElementById('role').value;
+      document.getElementById('userForm').style.display = 'none';
+      document.getElementById('managerForm').style.display = 'none';
+      if (role === 'user') {
+        document.getElementById('userForm').style.display = 'block';
+      } else if (role === 'manager') {
+        document.getElementById('managerForm').style.display = 'block';
+      }
+    }
+    
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+    
+    function registerUserSystem() {
+      const role = document.getElementById('role').value;
+      if (!role) {
+        alert('Please select a role!');
+        return;
+      }
+    
+      const btn = document.getElementById('registerBtn');
+      const loading = document.getElementById('loading');
+      const successMsg = document.getElementById('successMsg');
+    
+      btn.disabled = true;
+      loading.style.display = 'block';
+      successMsg.textContent = '';
+    
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+      let data;
+    
+      if (role === 'user') {
+        const viName = document.getElementById('viName').value.trim();
+        const deviceId = document.getElementById('deviceId').value.trim();
+        const viAddress = document.getElementById('viAddress').value.trim();
+        const gName = document.getElementById('gName').value.trim();
+        const gEmail = document.getElementById('gEmail').value.trim();
+        const gPassword = document.getElementById('gPassword').value;
+        const gConfirmPassword = document.getElementById('gConfirmPassword').value;
+        const gNumber = document.getElementById('gNumber').value.trim();
+        const gAddress = document.getElementById('gAddress').value.trim();
+        const gAge = document.getElementById('gAge').value;
+        const gPhoto = document.getElementById('gPhoto').files[0];
+    
+        if (!viName || !deviceId || !viAddress || !gName || !gEmail || !gPassword || !gConfirmPassword || !gNumber || !gAddress || !gAge || !gPhoto) {
+          alert('Please fill all required fields!');
+          resetForm();
+          return;
+        }
+    
+        if (!validateEmail(gEmail)) {
+          alert('Please enter a valid email!');
+          resetForm();
+          return;
+        }
+    
+        if (gPassword !== gConfirmPassword) {
+          alert('Passwords do not match!');
+          resetForm();
+          return;
+        }
+    
+        if (gAge < 18) {
+          alert('Guardian must be at least 18 years old!');
+          resetForm();
+          return;
+        }
+    
+        if (users.some(u => u.guardian?.email === gEmail)) {
+          alert('Email already registered!');
+          resetForm();
+          return;
+        }
+    
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          data = {
+            id: Date.now(),
+            role: 'user',
+            viInfo: { name: viName, deviceId, address: viAddress },
+            guardian: { name: gName, email: gEmail, password: gPassword, number: gNumber, address: gAddress, age: gAge, photo: e.target.result }
+          };
+          users.push(data);
+          localStorage.setItem('users', JSON.stringify(users));
+          successMsg.textContent = 'Registration successful!';
+          setTimeout(() => window.location.href = 'login.html', 2000);
+        };
+        reader.readAsDataURL(gPhoto);
+    
+      } else if (role === 'manager') {
+        const mName = document.getElementById('mName').value.trim();
+        const mEmail = document.getElementById('mEmail').value.trim();
+        const mPassword = document.getElementById('mPassword').value;
+        const mConfirmPassword = document.getElementById('mConfirmPassword').value;
+        const jobPosition = document.getElementById('jobPosition').value;
+        const mPhoto = document.getElementById('mPhoto').files[0];
+    
+        if (!mName || !mEmail || !mPassword || !mConfirmPassword || !jobPosition || !mPhoto) {
+          alert('Please fill all required fields!');
+          resetForm();
+          return;
+        }
+    
+        if (!validateEmail(mEmail)) {
+          alert('Please enter a valid email!');
+          resetForm();
+          return;
+        }
+    
+        if (mPassword !== mConfirmPassword) {
+          alert('Passwords do not match!');
+          resetForm();
+          return;
+        }
+    
+        if (users.some(u => u.manager?.email === mEmail)) {
+          alert('Email already registered!');
+          resetForm();
+          return;
+        }
+    
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          data = {
+            id: Date.now(),
+            role: 'manager',
+            manager: { name: mName, email: mEmail, password: mPassword, job: jobPosition, photo: e.target.result }
+          };
+          users.push(data);
+          localStorage.setItem('users', JSON.stringify(users));
+          successMsg.textContent = 'Registration successful!';
+          setTimeout(() => window.location.href = 'login.html', 2000);
+        };
+        reader.readAsDataURL(mPhoto);
+      }
+    
+      function resetForm() {
+        btn.disabled = false;
+        loading.style.display = 'none';
+      }
+    }
+    </script>
+    <p style="text-align:center; margin-top:15px;">
+  Already have an account? <a href="login.html">Login</a>
+</p>
+    
+    </body>
+    </html>

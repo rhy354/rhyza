@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manager Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <h3>Manager Panel</h3>
+
+    <button onclick="showPanel('profile')">Profile</button>
+    <button onclick="showPanel('monitor')">Monitoring</button> <!-- ADDED -->
+    <button onclick="showPanel('users')">Users</button>
+    <button onclick="showPanel('requests')">Edit Requests</button>
+    <button onclick="logout()">Logout</button>
+
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- PROFILE (VI USER AND GUARDIAN) -->
+    <div id="profilePanel" class="hidden">
+
+      <h2>Profile</h2>
+
+    </div>
+
+    <!-- MONITORING (MIDDLE PANEL) -->
+    <div id="monitorPanel" class="hidden">
+
+      <h2>Live Monitoring</h2>
+      <div id="monitorList">
+
+        <!-- ADDED CONTENT -->
+        <div class="card">
+          <p><strong>User:</strong> User 1</p>
+          <p><strong>Device ID:</strong> DEV-001</p>
+          <p><strong>Distance:</strong> 1.2m</p>
+          <p><strong>Speed:</strong> 0.5 m/s</p>
+          <p><strong>Danger Level:</strong> Low</p>
+          <p><strong>Status:</strong> Safe</p>
+        </div>
+
+        <div class="card">
+          <p><strong>User:</strong> User 2</p>
+          <p><strong>Device ID:</strong> DEV-002</p>
+          <p><strong>Distance:</strong> 0.3m</p>
+          <p><strong>Speed:</strong> 1.1 m/s</p>
+          <p><strong>Danger Level:</strong> High</p>
+          <p><strong>Status:</strong> Alert ⚠️</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- USERS (MIDDLE PANEL) -->
+    <div id="usersPanel" class="hidden">
+
+      <h2>Users</h2>
+      <div id="usersList"></div>
+
+    </div>
+
+    <!-- REQUESTS -->
+    <div id="requestsPanel" class="hidden">
+
+      <h2>Edit Requests</h2>
+      <div id="requestsList"></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const user = sessionStorage.getItem("currentUser");
+
+if (!user) {
+  window.location.href = "login.html";
+}
+</script>
+<script src="manager.js"></script>
+<script>
+showPanel('monitor');
+</script>
+
+</body>
+</html>

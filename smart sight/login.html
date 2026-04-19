@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Sight - Login</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .container {
+      width: 400px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+    }
+
+    h1 { text-align: center; }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .status {
+      text-align: center;
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Login</h1>
+
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const status = document.getElementById("status");
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  // ================= ADMIN FIX (IMPORTANT) =================
+  if (email === "admin@gmail.com" && password === "admin123") {
+    sessionStorage.setItem("currentUser", JSON.stringify({
+      email,
+      role: "admin"
+    }));
+
+    window.location.href = "admin.html";
+    return;
+  }
+
+  let foundUser = null;
+
+  users.forEach(u => {
+
+    // USER (guardian login)
+    if (
+      u.role === "user" &&
+      u.guardian?.email === email &&
+      u.guardian?.password === password
+    ) {
+      foundUser = u;
+    }
+
+    // MANAGER LOGIN
+    if (
+      u.role === "manager" &&
+      u.manager?.email === email &&
+      u.manager?.password === password
+    ) {
+      foundUser = u;
+    }
+  });
+
+  if (!foundUser) {
+    status.textContent = "Invalid email or password";
+    return;
+  }
+
+  sessionStorage.setItem("currentUser", JSON.stringify(foundUser));
+
+  if (foundUser.role === "manager") {
+    window.location.href = "manager.html";
+  } else {
+    window.location.href = "user.html";
+  }
+}
+</script>
+
+</body>
+</html>

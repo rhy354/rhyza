@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .section { display: none; margin-top: 20px; }
+    .active { display: block; }
+    .card {
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="sidebar">
+    <h3>Admin Panel</h3>
+    <button onclick="showSection('requests')">View Requests</button>
+    <button onclick="showSection('devices')">View Devices</button>
+    <button onclick="showSection('users')">View Users</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div class="main">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome Admin</p>
+
+    <div id="requests" class="section"></div>
+    <div id="devices" class="section"></div>
+    <div id="users" class="section"></div>
+  </div>
+
+</div>
+
+<script>
+// ================= USERS =================
+let allUsers = JSON.parse(localStorage.getItem("users")) || [];
+
+// ================= CREATE ADMIN IF NOT EXIST =================
+const adminExists = allUsers.some(u => u.role === "admin");
+
+if (!adminExists) {
+  allUsers.push({
+    id: Date.now(),
+    email: "admin@gmail.com",
+    password: "admin123",
+    role: "admin",
+    manager: {
+      name: "System Admin",
+      job: "Super Administrator",
+      email: "admin@gmail.com"
+    }
+  });
+
+  localStorage.setItem("users", JSON.stringify(allUsers));
+}
+
+// ================= LOGIN CHECK =================
+const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
+
+if (!currentUser || currentUser.role !== "admin") {
+  alert("Access denied. Please login as admin.");
+  window.location.href = "login.html";
+}
+
+// ================= NAVIGATION =================
+function showSection(section) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById(section).classList.add("active");
+
+  if (section === "requests") loadRequests();
+  if (section === "devices") loadDevices();
+  if (section === "users") loadUsers();
+}
+
+// ================= REQUESTS =================
+function loadRequests() {
+  const el = document.getElementById("requests");
+  el.innerHTML = "<h3>Edit Requests</h3>";
+
+  const requests = JSON.parse(localStorage.getItem("editRequests")) || [];
+
+  if (requests.length === 0) {
+    el.innerHTML += "<p>No requests.</p>";
+    return;
+  }
+
+  requests.forEach(req => {
+    el.innerHTML += `
+      <div class="card">
+        <h3>${req.type}</h3>
+        <p><b>User:</b> ${req.uid}</p>
+        <p><b>New Data:</b> ${JSON.stringify(req.newData)}</p>
+        <p><b>Status:</b> ${req.status}</p>
+      </div>
+    `;
+  });
+}
+
+// ================= DEVICES =================
+function loadDevices() {
+  const el = document.getElementById("devices");
+  el.innerHTML = "<h3>Devices</h3>";
+
+  const devices = [
+    { id: "DEV001", status: "Active" },
+    { id: "DEV002", status: "Inactive" },
+    { id: "DEV003", status: "Active" },
+    { id: "DEV004", status: "Active" }
+  ];
+
+  const allUsers = JSON.parse(localStorage.getItem("users")) || [];
+  const users = allUsers.filter(u => u.role === "user");
+
+  devices.forEach(device => {
+    const user = users.find(u => u.viInfo?.deviceId === device.id);
+
+    el.innerHTML += `
+      <div class="card">
+        <h3>${device.id}</h3>
+        <p><b>Status:</b> ${device.status}</p>
+        <p><b>User:</b> ${user ? user.viInfo.name : "None"}</p>
+      </div>
+    `;
+  });
+}
+
+// ================= USERS =================
+function loadUsers() {
+  const el = document.getElementById("users");
+  el.innerHTML = "<h3>Users</h3>";
+
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+
+  users.forEach(user => {
+    el.innerHTML += `
+      <div class="card">
+        <h3>${user.role.toUpperCase()}</h3>
+        <p><b>Email:</b> ${user.email}</p>
+      </div>
+    `;
+  });
+}
+
+// ================= LOGOUT =================
+function logout() {
+  sessionStorage.clear();
+  window.location.href = "login.html";
+}
+
+// DEFAULT
+showSection("requests");
+</script>
+
+</body>
+</html>

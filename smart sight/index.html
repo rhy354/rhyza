@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Sight - Home</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero {
+      text-align: center;
+      padding: 50px 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      margin: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* ✅ LOGO STYLE */
+    .logo {
+      width: 140px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.2em;
+      margin-bottom: 30px;
+      color: #555;
+    }
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 15px 30px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 1.1em;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin: 40px 20px;
+    }
+    .feature-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .feature-card h3 {
+      color: #3b82f6;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="main">
+
+    <div class="hero">
+      <!-- ✅ LOGO ADDED HERE -->
+      <img src="SmartSight.png" alt="SmartSight Logo" class="logo">
+
+      <h1>Welcome to Smart Sight</h1>
+      <p>A comprehensive management system for visually impaired users, their guardians, community managers, and administrators. Monitor devices, manage profiles, and ensure safety through connected technology.</p>
+      <div class="buttons">
+        <a href="login.html" class="btn">Login</a>
+        <a href="register.html" class="btn">Register</a>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature-card">
+        <h3>🔐 Secure Authentication</h3>
+        <p>Role-based login for users, managers, and admins with secure session management.</p>
+      </div>
+      <div class="feature-card">
+        <h3>📱 Device Monitoring</h3>
+        <p>Real-time tracking of smart devices for obstacle detection and safety alerts.</p>
+      </div>
+      <div class="feature-card">
+        <h3>👥 Profile Management</h3>
+        <p>Manage profiles for VI users, guardians, and staff with approval workflows.</p>
+      </div>
+      <div class="feature-card">
+        <h3>📊 Activity Logs</h3>
+        <p>Track and review system activities, edit requests, and user interactions.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Initialize sample data if not present
+function initializeSampleData() {
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+  let devices = JSON.parse(localStorage.getItem("devices")) || {};
+  let editRequests = JSON.parse(localStorage.getItem("editRequests")) || [];
+
+  // Sample Managers
+  if (!users.some(u => u.role === "manager" && u.manager.name === "Rhyza")) {
+    users.push({
+      id: 1,
+      role: "manager",
+      manager: {
+        name: "Rhyza",
+        email: "rhyza@manager.com",
+        password: "123456",
+        job: "Community Affairs Officer",
+        photo: ""
+      }
+    });
+  }
+
+  if (!users.some(u => u.role === "manager" && u.manager.name === "Nimfa")) {
+    users.push({
+      id: 2,
+      role: "manager",
+      manager: {
+        name: "Nimfa",
+        email: "nimfa@manager.com",
+        password: "123456",
+        job: "Information Officer",
+        photo: ""
+      }
+    });
+  }
+
+  // Sample Users
+  if (!users.some(u => u.role === "user" && u.viInfo.name === "Hannah")) {
+    users.push({
+      id: 3,
+      role: "user",
+      viInfo: {
+        name: "Hannah",
+        deviceId: "DEV001",
+        address: "Sample Address 1",
+        profilePic: ""
+      },
+      guardian: {
+        name: "Guardian of Hannah",
+        email: "hannah@guardian.com",
+        password: "123456",
+        number: "1234567890",
+        address: "Guardian Address 1",
+        age: 35,
+        photo: ""
+      }
+    });
+    devices["DEV001"] = { lat: 0, lng: 0 };
+  }
+
+  if (!users.some(u => u.role === "user" && u.viInfo.name === "Izza")) {
+    users.push({
+      id: 4,
+      role: "user",
+      viInfo: {
+        name: "Izza",
+        deviceId: "DEV002",
+        address: "Sample Address 2",
+        profilePic: ""
+      },
+      guardian: {
+        name: "Guardian of Izza",
+        email: "izza@guardian.com",
+        password: "123456",
+        number: "0987654321",
+        address: "Guardian Address 2",
+        age: 40,
+        photo: ""
+      }
+    });
+    devices["DEV002"] = { lat: 0, lng: 0 };
+  }
+
+  localStorage.setItem("users", JSON.stringify(users));
+  localStorage.setItem("devices", JSON.stringify(devices));
+  localStorage.setItem("editRequests", JSON.stringify(editRequests));
+}
+
+// Run on page load
+initializeSampleData();
+</script>
+
+</body>
+</html>

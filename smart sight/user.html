@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="sidebar">
+    <h3>Menu</h3>
+
+    <button onclick="showPanel('profile')">Profile</button>
+    <button onclick="showPanel('settings')">Settings</button>
+
+    <!-- ✅ ADDED LIVE MONITORING BUTTON -->
+    <button onclick="showPanel('monitor')">Live Monitoring</button>
+
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <!-- MAIN PANEL -->
+  <div class="main">
+
+    <!-- DEVICE PANEL -->
+    <div id="devicePanel">
+      <h2>Device Status</h2>
+
+      <p>Device ID: <span id="deviceId"></span></p>
+      <p>Status: <span id="status">Online</span></p>
+      <p>Distance: <span id="distance">0 cm</span></p>
+      <p>Speed: <span id="speed">0</span></p>
+      <p>Danger Level: <span id="danger">Safe</span></p>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="profilePanel" class="hidden">
+
+      <h2>My Profile</h2>
+
+      <div class="card">
+        <h3>User Profile</h3>
+        <img id="uPic" class="profilePic" src="default-profile.png" alt="Profile Picture" onclick="toggleUserInfo()">
+        <div id="uInfo">
+          <p><b>Name:</b> <span id="uName"></span></p>
+          <p><b>Email:</b> <span id="uEmail"></span></p>
+          <p><b>Role:</b> <span id="uRole">User</span></p>
+          <p><b>Device ID:</b> <span id="uDevice"></span></p>
+          <p><b>Age:</b> <span id="uAge"></span></p>
+          <p><b>Address:</b> <span id="uAddress"></span></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Guardian Information</h3>
+        <img id="gPic" class="profilePic" src="default-profile.png" alt="Guardian Picture" onclick="toggleGuardianInfo()">
+        <div id="gInfo">
+          <p><b>Guardian Name:</b> <span id="gName"></span></p>
+          <p><b>Guardian Email:</b> <span id="gEmail"></span></p>
+          <p><b>Guardian Age:</b> <span id="gAge"></span></p>
+          <p><b>Guardian Address:</b> <span id="gAddress"></span></p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="settingsPanel" class="hidden">
+      <h2>Settings</h2>
+
+      <button onclick="toggleTheme()">Light / Dark Mode</button>
+
+      <h3>Logs</h3>
+      <div id="logs"></div>
+
+      <h3>Manager Email</h3>
+      <p id="managerEmail"></p>
+    </div>
+
+    <!-- ✅ ADDED LIVE MONITORING PANEL -->
+    <!-- LIVE MONITORING PANEL (DEVICE ACTIVITY) -->
+<div id="monitorPanel" class="hidden">
+
+  <h2>Live Monitoring - Device Activity</h2>
+
+  <div class="card">
+
+    <h3>Active Device Status</h3>
+
+    <p><b>Device ID:</b> <span id="monDevice"></span></p>
+    <p><b>Status:</b> <span id="monStatus"></span></p>
+    <p><b>Distance:</b> <span id="monDistance"></span></p>
+    <p><b>Speed:</b> <span id="monSpeed"></span></p>
+    <p><b>Danger Level:</b> <span id="monDanger"></span></p>
+
+  </div>
+
+  <!-- OPTIONAL: MULTIPLE DEVICE LOG -->
+  <div id="deviceActivityList"></div>
+
+</div>
+  </div>
+</div>
+
+<script>
+const user = JSON.parse(sessionStorage.getItem("currentUser"));
+
+if (!user) {
+  window.location.href = "login.html";
+}
+</script>
+
+<script src="app.js"></script>
+
+</body>
+</html>
